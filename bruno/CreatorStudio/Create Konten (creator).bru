@@ -1,0 +1,39 @@
+meta {
+  name: Create Konten (creator)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/creator/media
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:json {
+  {
+    "title": "Konten Studio",
+    "type": "movie",
+    "release_year": 2024,
+    "creator": "Studio Flip",
+    "genre": "Drama"
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}
+
+docs {
+  Buat konten dari Creator Studio.
+}

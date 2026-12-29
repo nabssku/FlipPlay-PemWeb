@@ -1,0 +1,32 @@
+meta {
+  name: Me
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("ada email", function () {
+    expect(res.body.email).to.be.a("string");
+  });
+}
+
+docs {
+  Data user yang sedang login (butuh token).
+}

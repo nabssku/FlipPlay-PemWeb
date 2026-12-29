@@ -1,0 +1,29 @@
+meta {
+  name: Me Token Ngawur (fail)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: token.ngawur.tidakvalid
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}
+
+docs {
+  Token tidak valid harus ditolak 401.
+}

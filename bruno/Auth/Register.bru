@@ -1,0 +1,44 @@
+meta {
+  name: Register
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "User FlipPlay",
+    "email": "user@flipplay.test",
+    "password": "rahasia123",
+    "password_confirmation": "rahasia123"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("token", res.body.access_token);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("role default user", function () {
+    expect(res.body.user.role).to.equal("user");
+  });
+}
+
+docs {
+  Register akun baru. Role selalu 'user' (tidak bisa di-set dari request).
+  Token otomatis disimpan ke environment ({{token}}).
+}

@@ -1,0 +1,36 @@
+meta {
+  name: ADD
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/penggunas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Zahra",
+    "email": "zahra@example.com"
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}
+
+docs {
+  Buat pengguna baru
+}

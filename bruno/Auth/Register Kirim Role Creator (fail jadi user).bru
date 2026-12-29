@@ -1,0 +1,38 @@
+meta {
+  name: Register Kirim Role Creator (fail jadi user)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Nakal",
+    "email": "nakal@flipplay.test",
+    "password": "rahasia123",
+    "password_confirmation": "rahasia123",
+    "role": "creator"
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("role tetap user", function () {
+    expect(res.body.user.role).to.equal("user");
+  });
+}
+
+docs {
+  Kirim role=creator saat register tetap menghasilkan role 'user'.
+}

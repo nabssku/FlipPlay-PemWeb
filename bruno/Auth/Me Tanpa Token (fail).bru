@@ -1,0 +1,25 @@
+meta {
+  name: Me Tanpa Token (fail)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}
+
+docs {
+  Request ke protected route tanpa token harus ditolak 401.
+}

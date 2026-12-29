@@ -1,0 +1,38 @@
+meta {
+  name: ADD Kosong (fail)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/media
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "title": "",
+    "type": "movie",
+    "release_year": 2010,
+    "creator": "Nolan"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}
+
+docs {
+  Validasi judul kosong -> 422.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: SHOW
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/penggunas/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  Detail pengguna
+}

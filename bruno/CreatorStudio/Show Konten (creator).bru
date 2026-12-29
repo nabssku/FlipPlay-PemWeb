@@ -1,0 +1,25 @@
+meta {
+  name: Show Konten (creator)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/creator/media/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

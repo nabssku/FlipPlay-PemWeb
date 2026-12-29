@@ -1,0 +1,25 @@
+meta {
+  name: SHOW Terhapus (fail)
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/media/3
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
+
+docs {
+  Konten id 3 sudah dihapus -> 404.
+}

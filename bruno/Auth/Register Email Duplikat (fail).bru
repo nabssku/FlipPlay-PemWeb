@@ -1,0 +1,34 @@
+meta {
+  name: Register Email Duplikat (fail)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Duplikat",
+    "email": "user@flipplay.test",
+    "password": "rahasia123",
+    "password_confirmation": "rahasia123"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}
+
+docs {
+  Email sudah terdaftar harus 422.
+}

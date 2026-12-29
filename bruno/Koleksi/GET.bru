@@ -1,0 +1,29 @@
+meta {
+  name: GET
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/penggunas/1/koleksi
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  Koleksi milik pengguna 1
+}

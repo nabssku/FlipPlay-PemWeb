@@ -1,0 +1,41 @@
+meta {
+  name: Login Creator
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "email": "creator@flipplay.test",
+    "password": "creator123"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("creatorToken", res.body.access_token);
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("role creator", function () {
+    expect(res.body.user.role).to.equal("creator");
+  });
+}
+
+docs {
+  Login akun creator (dibuat via seeder). Token disimpan ke {{creatorToken}}.
+}

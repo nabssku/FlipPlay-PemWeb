@@ -1,0 +1,35 @@
+meta {
+  name: ADD
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/media
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "title": "Inception",
+    "type": "movie",
+    "release_year": 2010,
+    "creator": "Christopher Nolan",
+    "genre": "Sci-Fi"
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}
+
+docs {
+  Buat media baru (id 3)
+}

@@ -1,0 +1,31 @@
+meta {
+  name: UPDATE
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/media/3
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "genre": "Thriller"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  PATCH sebagian field
+}

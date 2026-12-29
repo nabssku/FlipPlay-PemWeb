@@ -1,0 +1,33 @@
+meta {
+  name: List Konten (creator)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/creator/media
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+vars:pre-request {
+  creatorToken: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3OTY4MTYzNTIsImV4cCI6MTc5NjgxOTk1MiwibmJmIjoxNzk2ODE2MzUyLCJqdGkiOiJST1BNR2djSG16RWJCVm00Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJyb2xlIjoiY3JlYXRvciJ9.hCSfcgWLmAb6AreJW8-e7YhcuQHI4P8KB5jk4J_f70E
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  Area Creator Studio (/api/creator/media). Hanya role creator.
+}

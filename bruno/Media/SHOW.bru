@@ -1,0 +1,25 @@
+meta {
+  name: SHOW
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/media/1
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  Detail media (PUBLIC).
+}

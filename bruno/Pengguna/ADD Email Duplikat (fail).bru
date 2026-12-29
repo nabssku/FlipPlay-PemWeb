@@ -1,0 +1,36 @@
+meta {
+  name: ADD Email Duplikat (fail)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/penggunas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Zahra",
+    "email": "zahra@example.com"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}
+
+docs {
+  Validasi email unik
+}
