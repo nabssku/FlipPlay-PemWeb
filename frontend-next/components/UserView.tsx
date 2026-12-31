@@ -164,6 +164,9 @@ export function UserView() {
             <Link href="/" className="btn">
               Telusuri katalog lengkap
             </Link>
+            <Link href="/koleksi" className="btn btn-ghost">
+              Kelola koleksi media
+            </Link>
           </div>
         </section>
       </div>

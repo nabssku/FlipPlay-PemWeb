@@ -10,8 +10,8 @@ import { NavLinks } from './NavLinks';
 /**
  * Menu menyesuaikan role yang sedang login (dibaca dari localStorage):
  *  - guest   : Katalog · Masuk · Daftar
- *  - user    : Katalog · Halaman Saya
- *  - creator : Katalog · Halaman Saya · Creator Studio
+ *  - user    : Katalog · Halaman Saya · Koleksi
+ *  - creator : Katalog · Halaman Saya · Koleksi · Creator Studio
  */
 export function SiteHeader() {
   const router = useRouter();
@@ -22,12 +22,14 @@ export function SiteHeader() {
       ? [
           { href: '/', label: 'Katalog' },
           { href: '/user', label: 'Halaman Saya' },
+          { href: '/koleksi', label: 'Koleksi' },
           { href: '/creator', label: 'Creator Studio' },
         ]
       : role === 'user'
         ? [
             { href: '/', label: 'Katalog' },
             { href: '/user', label: 'Halaman Saya' },
+            { href: '/koleksi', label: 'Koleksi' },
           ]
         : [
             { href: '/', label: 'Katalog' },

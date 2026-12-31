@@ -33,10 +33,10 @@ Frontend vanilla (`frontend/`) tetap ada sebagai alternatif dengan fitur setara.
 | 1 | **Register akun user** | Buka `/register`, isi nama, email, password, ulangi password → klik **Daftar sebagai user**. Akun otomatis ber-role `user`, langsung masuk, diarahkan ke `/user`. Role `creator` tidak bisa dipilih di sini (kolom role dari request dibuang backend). | `components/RegisterForm.tsx`, `app/register/page.tsx` |
 | 2 | **Login & logout** | Buka `/login`, isi email + password → **Masuk**. Token, role, dan nama dari respons API disimpan di `localStorage`. Keluar lewat tombol **Keluar** di header → endpoint `POST /api/auth/logout` dipanggil, token dihapus dari browser. | `components/LoginForm.tsx`, `lib/auth.ts`, `components/SiteHeader.tsx` |
 | 3 | **Token ditempel otomatis** | Tidak ada langkah manual. Semua panggilan API lewat `apiFetch` (`lib/api.ts`) yang menambahkan header `Authorization: Bearer <token>` dari `localStorage`. Bukti di DevTools → Network → Headers. | `lib/api.ts` |
-| 4 | **Menu & halaman per role** | Menu header menyesuaikan role: guest (Katalog · Masuk · Daftar), user (Katalog · Halaman Saya), creator (Katalog · Halaman Saya · Creator Studio). Halaman: `/` (guest), `/login`, `/register`, `/katalog/[id]` (publik), `/user` (user & creator), `/creator`, `/creator/tambah`, `/creator/[id]/ubah` (creator). | `components/SiteHeader.tsx`, `components/useSession.ts` |
-| 5 | **Route guard** | Buka URL `/user` atau `/creator*` tanpa token → dialihkan ke `/login?guest=1` dengan pesan "Perlu masuk". Role `user` membuka `/creator` → dialihkan ke `/login?ditolak=1` dengan pesan "Akses ditolak". Halaman dibungkus `<Guard role="...">`. | `components/Guard.tsx` |
+| 4 | **Menu & halaman per role** | Menu header menyesuaikan role: guest (Katalog · Masuk · Daftar), user (Katalog · Halaman Saya · Koleksi), creator (Katalog · Halaman Saya · Koleksi · Creator Studio). Halaman: `/` (guest), `/login`, `/register`, `/katalog/[id]` (publik), `/user`, `/koleksi` (user & creator), `/creator`, `/creator/tambah`, `/creator/[id]/ubah` (creator). | `components/SiteHeader.tsx`, `components/useSession.ts` |
+| 5 | **Route guard** | Buka URL `/user`, `/koleksi`, atau `/creator*` tanpa token → dialihkan ke `/login?guest=1` dengan pesan "Perlu masuk". Role `user` membuka `/creator` → dialihkan ke `/login?ditolak=1` dengan pesan "Akses ditolak". Halaman dibungkus `<Guard role="...">`. | `components/Guard.tsx` |
 | 6 | **Katalog dari API + filter** | Buka `/`. Katalog diambil dari `GET /api/media`. Isi kolom **Cari judul** dan/atau pilih **Jenis** (Film/Lagu) lalu klik **Saring**; **Reset** untuk menampilkan semua. Klik kartu → `/katalog/[id]` menampilkan detail + sampul. | `components/HomeView.tsx`, `components/KatalogDetail.tsx`, `components/MediaCard.tsx` |
-| 7 | **Halaman Saya** | Login lalu buka `/user`: kartu anggota (nama, email, role), daftar hak akses, ringkasan arsip, pintasan katalog. Datanya dari `GET /api/auth/me` dan `GET /api/media`. | `components/UserView.tsx` |
+| 7 | **Halaman Saya** | Login lalu buka `/user`: kartu anggota (nama, email, role), daftar hak akses, ringkasan arsip, pintasan katalog dan koleksi. Datanya dari `GET /api/auth/me` dan `GET /api/media`. | `components/UserView.tsx` |
 | 8 | **Creator Studio — daftar konten** | Login sebagai creator, klik **Creator Studio** di menu (atau buka `/creator`): tabel seluruh konten dengan sampul, tombol **Ubah** dan **Hapus** per baris. Data dari `GET /api/creator/media`. | `components/CreatorView.tsx` |
 | 9 | **Tambah konten** | `/creator` → **+ Tambah konten baru** → isi Judul, Jenis, Tahun rilis, Sutradara/artis, Genre (opsional), pilih sampul (opsional) → **Simpan konten**. Dikirim sebagai `POST /api/creator/media` multipart/FormData. Sukses → kotak hijau "Tersimpan", entri masuk daftar dan katalog. | `components/MediaForm.tsx`, `app/creator/tambah/page.tsx` |
 | 10 | **Ubah konten** | `/creator` → **Ubah** pada baris konten → ubah isian (sampul boleh dibiarkan kosong) → **Simpan perubahan**. Dikirim `POST /api/creator/media/{id}` + `_method=PATCH`. Sukses → "Diperbarui". | `components/EditMediaView.tsx`, `components/MediaForm.tsx` |
@@ -49,14 +49,15 @@ Frontend vanilla (`frontend/`) tetap ada sebagai alternatif dengan fitur setara.
 | 17 | **Base URL terpusat** | Ubah satu tempat: env `NEXT_PUBLIC_API_URL` di `frontend-next/.env.local` (dibaca `lib/api.ts`). Frontend vanilla: `window.FLIPPLAY_API_URL` di `frontend/js/config.js`. | `lib/api.ts`, `frontend/js/config.js` |
 | 18 | **Dokumentasi & koleksi uji** | README ini, `API.md` (tabel Method · Endpoint · Auth · Role · Deskripsi), `.env.example` (backend & frontend), `PANDUAN-DEMO.md`, `PANDUAN-BELAJAR-MODUL6.pdf`, Postman Collection, Bruno Collection. | `API.md`, `postman/`, `bruno/` |
 | 19 | **CORS untuk frontend** | Origin `http://127.0.0.1:3000` dan `http://localhost:3000` sudah diizinkan di `config/cors.php`; origin lain ditolak browser. | `config/cors.php` |
+| 20 | **Koleksi media** | Login lalu buka `/koleksi` (menu **Koleksi**). Pilih pengguna di dropdown "Koleksi milik pengguna" (data dari `GET /api/penggunas`), lalu tiap baris katalog punya tombol **Tambah ke koleksi** (`POST /api/penggunas/{id}/koleksi` body `{"media_id": ...}`) atau **Hapus dari koleksi** (`DELETE /api/penggunas/{id}/koleksi/{mediaId}`). Media yang sudah ada di koleksi ditandai "ada di koleksi" di bawah judul. Sukses → kotak hijau berisi pesan dari API; 409 (sudah ada) dan 404 (sudah dihapus) tampil sebagai pesan gagal lalu daftar disegarkan. Pengguna terakhir yang dipilih diingat di `localStorage` (`flipplay_pengguna`). | `components/KoleksiView.tsx`, `app/koleksi/page.tsx` |
 
 ## Cara Penggunaan per Role (ringkas)
 
 | Role | Yang bisa dilakukan | Halaman |
 |---|---|---|
 | **Guest** (belum login) | Melihat katalog + filter judul/jenis, membuka detail konten, mendaftar akun baru, masuk. | `/`, `/katalog/[id]`, `/login`, `/register` |
-| **User** (hasil register) | Semua yang bisa guest + membuka Halaman Saya (identitas, hak akses, ringkasan arsip). **Tidak** bisa masuk Creator Studio: menu tidak tampil, URL langsung dialihkan. | `/user` |
-| **Creator** (akun seeder) | Semua yang bisa user + Creator Studio: tambah, ubah, hapus konten, upload sampul. | `/creator`, `/creator/tambah`, `/creator/[id]/ubah` |
+| **User** (hasil register) | Semua yang bisa guest + membuka Halaman Saya (identitas, hak akses, ringkasan arsip) + mengelola koleksi media pengguna (tambah/hapus). **Tidak** bisa masuk Creator Studio: menu tidak tampil, URL langsung dialihkan. | `/user`, `/koleksi` |
+| **Creator** (akun seeder) | Semua yang bisa user (termasuk koleksi) + Creator Studio: tambah, ubah, hapus konten, upload sampul. | `/user`, `/koleksi`, `/creator`, `/creator/tambah`, `/creator/[id]/ubah` |
 
 Contoh langkah pertama kali mencoba:
 
@@ -80,6 +81,7 @@ demo_modul6/
 │   │   ├── login/ register/      # Guest: masuk / daftar akun user
 │   │   ├── katalog/[id]/         # Guest: detail konten publik
 │   │   ├── user/                 # Role user: halaman saya
+│   │   ├── koleksi/              # Role user & creator: tambah/hapus media ke koleksi pengguna
 │   │   └── creator/              # Role creator: studio, tambah, [id]/ubah
 │   ├── components/       # Tampilan: SiteHeader, HomeView, CreatorView, MediaForm, Guard, dll.
 │   ├── lib/              # api.ts (apiFetch + 401), auth.ts (token di localStorage), types.ts, media.ts
@@ -150,8 +152,8 @@ Halaman per role:
 | Role | Halaman | Isi |
 |---|---|---|
 | Guest | `/`, `/login`, `/register`, `/katalog/[id]` | Katalog publik + filter judul/jenis, detail konten, masuk/daftar akun `user`. |
-| User | `/user` | Halaman saya: identitas akun, hak akses, pintasan katalog. Tidak ada menu Creator Studio. |
-| Creator | `/creator`, `/creator/tambah`, `/creator/[id]/ubah` | Studio: daftar konten (tabel ledger), tambah/edit via FormData (update pakai `POST` + `_method=PATCH`), hapus dengan konfirmasi. |
+| User | `/user`, `/koleksi` | Halaman saya: identitas akun, hak akses, pintasan katalog. Koleksi: pilih pengguna, tambah/hapus media ke koleksi lewat `/api/penggunas/{id}/koleksi`. Tidak ada menu Creator Studio. |
+| Creator | `/user`, `/koleksi`, `/creator`, `/creator/tambah`, `/creator/[id]/ubah` | Semua halaman user (termasuk koleksi — endpoint koleksi terbuka untuk user & creator) + Studio: daftar konten (tabel ledger), tambah/edit via FormData (update pakai `POST` + `_method=PATCH`), hapus dengan konfirmasi. |
 
 ### Logika frontend Next.js (4 aturan saja)
 
@@ -161,7 +163,7 @@ Semua logika jalan di browser. Server Next.js hanya mengirim halaman dan CSS.
 |---|---|---|
 | 1 | **Simpan sesi:** setelah login/register, `token`, `role`, `name` dari respons API disimpan ke `localStorage` (`flipplay_token`, `flipplay_role`, `flipplay_name`). Logout menghapus ketiganya. | `lib/auth.ts` |
 | 2 | **Satu pintu request:** semua panggilan API lewat `apiFetch(path, opsi)`. Ia menempelkan `Authorization: Bearer <token>`, mengirim JSON atau FormData, dan kalau dapat **401** otomatis menghapus sesi lalu melempar ke `/login?expired=1`. | `lib/api.ts` |
-| 3 | **Penjaga halaman:** halaman `/user` dan `/creator*` dibungkus `<Guard role="...">`. Tidak ada token → `/login?guest=1`; role `user` buka halaman creator → `/login?ditolak=1`. Menu di header membaca role yang sama. | `components/Guard.tsx`, `components/SiteHeader.tsx` |
+| 3 | **Penjaga halaman:** halaman `/user`, `/koleksi`, dan `/creator*` dibungkus `<Guard role="...">`. Tidak ada token → `/login?guest=1`; role `user` buka halaman creator → `/login?ditolak=1`. Menu di header membaca role yang sama. | `components/Guard.tsx`, `components/SiteHeader.tsx` |
 | 4 | **Form:** tiap form punya `submitting`, `message`, dan `fieldErrors`. Saat kirim tombol dinonaktifkan; error 422 dari backend ditampilkan di bawah kolom masing-masing. | `components/LoginForm.tsx`, `RegisterForm.tsx`, `MediaForm.tsx` |
 
 Catatan teknis:
@@ -252,7 +254,7 @@ dikerjakan (deskripsi fitur baru + daftar bagian yang belum selesai bila ada).
 |---|---|---|
 | Register & login frontend, token + role tersimpan, logout | ✓ | Dicoba di browser pada build produksi |
 | Token otomatis di request (apiFetch) | ✓ | Terverifikasi lewat DevTools Network + curl |
-| Menu sesuai role, halaman per role | ✓ | Guest / user / creator, 9 halaman ter-generate saat build |
+| Menu sesuai role, halaman per role | ✓ | Guest / user / creator, 10 halaman ter-generate saat build (termasuk `/koleksi`) |
 | Route guard (`Guard`) | ✓ | Guest → `/login?guest=1`; user ke `/creator` → `/login?ditolak=1` |
 | Katalog dari API + filter judul/jenis | ✓ | Terverifikasi di browser |
 | Tambah / ubah / hapus konten di Creator Studio | ✓ | Termasuk upload sampul FormData |
@@ -260,8 +262,9 @@ dikerjakan (deskripsi fitur baru + daftar bagian yang belum selesai bila ada).
 | Error 422 per field, tombol submit nonaktif saat request | ✓ | Terverifikasi di browser |
 | 401 → `/login?expired=1` "Sesi berakhir" | ✓ | Token rusak di localStorage diuji di browser |
 | 403 → pesan jelas, halaman tidak crash | ✓ | User di Creator Studio via API + guard |
+| Koleksi media (`/koleksi`) | ✓ | Tambah/hapus media ke koleksi pengguna #1 & #2 lewat halaman; 409/404 ditangani; data uji dikembalikan (koleksi kosong) |
 | CORS origin lokal (`:3000`, `:5500`) | ✓ | Preflight OPTIONS 204 |
-| `npm run build` tanpa error | ✓ | 9 halaman |
+| `npm run build` tanpa error | ✓ | 10 halaman |
 
 ### Fitur / bagian yang belum selesai atau masih ada kendala
 
