@@ -22,3 +22,13 @@ export type AuthUser = {
 
 /** Laravel Resource collection mengembalikan { data: [...] } */
 export type Collection<T> = { data: T[] };
+
+export type Review = {
+  id: number;
+  media_id: number;
+  user_id: number;
+  user_name: string | null;
+  content: string;
+  created_at: string;
+  updated_at: string;
+};

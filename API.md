@@ -38,6 +38,40 @@ Token yang sudah logout masuk blacklist → 401 walau belum kedaluwarsa.
 | GET | `/api/koleksi` | Ya (Bearer) | user, creator | **Koleksi milik akun yang login** (dibaca dari token). Tidak ada parameter pengguna di URL |
 | POST | `/api/koleksi` | Ya (Bearer) | user, creator | Menambah media ke koleksi sendiri, body `{ "media_id": 1 }` (409 kalau sudah ada, 422 kalau media tidak ada) |
 | DELETE | `/api/koleksi/{mediaId}` | Ya (Bearer) | user, creator | Menghapus media dari koleksi sendiri (404 kalau tidak ada di koleksi) |
+| GET | `/api/media/{mediaId}/reviews` | Tidak | — | Daftar review media beserta nama pemberi (publik) |
+| POST | `/api/media/{mediaId}/reviews` | Ya (Bearer) | user, creator | Menulis review, body `{ "content": "..." }` (400 isi tidak valid, 409 sudah pernah review, 404 media tidak ada) |
+| PUT | `/api/reviews/{reviewId}` | Ya (Bearer) | pemilik | Mengubah review sendiri (403 bukan pemilik, 400 isi tidak valid, 404 tidak ada) |
+| DELETE | `/api/reviews/{reviewId}` | Ya (Bearer) | pemilik | Menghapus review sendiri (403 bukan pemilik, 404 tidak ada) |
+
+### Review media: `/api/media/{mediaId}/reviews` dan `/api/reviews/{reviewId}`
+
+Tersimpan di tabel `reviews` (user_id + media_id unik). Identitas pengguna diambil dari token JWT, tidak dari body.
+Isi review wajib 10 sampai 500 karakter setelah spasi awal/akhir dipangkas.
+
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "media_id": 7,
+      "user_id": 2,
+      "user_name": "User FlipPlay",
+      "content": "Filmnya seru sekali!",
+      "created_at": "2026-12-31T11:37:00.000000Z",
+      "updated_at": "2026-12-31T11:37:00.000000Z"
+    }
+  ]
+}
+```
+
+| Status | Arti |
+|---|---|
+| 200 / 201 | Berhasil (GET/PUT / POST) |
+| 400 | Isi review kosong, hanya spasi, kurang dari 10, atau lebih dari 500 karakter |
+| 401 | Belum login / token tidak valid |
+| 403 | Bukan pemilik review (PUT/DELETE) |
+| 404 | Media atau review tidak ditemukan |
+| 409 | Pengguna sudah punya review untuk media itu |
 
 ## Detail Request/Response
 

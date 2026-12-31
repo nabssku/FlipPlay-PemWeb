@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { apiFetch, ApiError } from '@/lib/api';
 import { catalogNo } from '@/lib/media';
 import type { Media } from '@/lib/types';
+import { ReviewSection } from '@/components/ReviewSection';
 
 /** Halaman detail publik /katalog/[id]: GET /media/{id}. */
 export function KatalogDetail({ id }: { id: string }) {
@@ -54,6 +55,7 @@ export function KatalogDetail({ id }: { id: string }) {
   }
 
   return (
+    <>
     <article>
       <p className="eyebrow">
         <Link href="/" style={{ textDecoration: 'none' }}>
@@ -127,5 +129,9 @@ export function KatalogDetail({ id }: { id: string }) {
         </div>
       </div>
     </article>
+    <div style={{ marginTop: 34 }}>
+      <ReviewSection mediaId={media.id} />
+    </div>
+    </>
   );
 }

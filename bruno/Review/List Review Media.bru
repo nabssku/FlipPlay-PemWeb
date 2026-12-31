@@ -1,0 +1,28 @@
+meta {
+  name: List Review Media
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/media/7/reviews
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berupa array", function () {
+    expect(res.body.data).to.be.an("array");
+  });
+}
+
+docs {
+  Daftar review sebuah media (PUBLIC, tanpa token). mediaKoleksi diisi dari request Media/GET.
+}

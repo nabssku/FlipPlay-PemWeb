@@ -19,7 +19,8 @@ RBAC `user`/`creator`, Creator Studio (`/api/creator/media`), upload thumbnail
 | 4 | `Pengguna/` | `/api/penggunas` (protected, user & creator) |
 | 5 | `Koleksi/` | Data lama: tambah/list/hapus media dari koleksi pengguna 1 (`/api/penggunas/1/koleksi`, termasuk 409 & 422) |
 | 6 | `Koleksi Akun (login)` | **Koleksi milik akun yang login**: `/api/koleksi` — list, tambah, duplikat 409, media invalid 422, tanpa token 401, hapus 200, hapus ulang 404 |
-| 7 | `Logout (akhir)` | Logout `{{token}}` lalu `Me` dengan token itu → 401 |
+| 7 | `Review/` | **Review media**: list publik, tulis (400 pendek/panjang/spasi, 401, 201, duplikat 409), ubah (200, 400, 403 user lain, 401), hapus (403, 401, 200, ulang 404), media tidak ada 404 |
+| 8 | `Logout (akhir)` | Logout `{{token}}` lalu `Me` dengan token itu → 401 |
 
 Folder **Logout (akhir)** sengaja paling akhir: token user harus tetap valid
 untuk tes protected di folder sebelumnya.
@@ -60,4 +61,4 @@ untuk tes protected di folder sebelumnya.
 ## Hasil uji (Bruno CLI 4.4.0)
 
 Dijalankan lewat CLI (`npx @usebruno/cli run --env local`) pada database
-`uap_demo`: **61 request, 61 lolos, 78/78 test**.
+`uap_demo`: **78 request, 78 lolos, 99/99 test**.

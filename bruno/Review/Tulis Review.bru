@@ -1,0 +1,45 @@
+meta {
+  name: Tulis Review
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/media/7/reviews
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3OTg2OTYyNjUsImV4cCI6MTc5ODY5OTg2NSwibmJmIjoxNzk4Njk2MjY1LCJqdGkiOiJ4c210c3owckdiTFRqaGpLIiwic3ViIjoiNSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJyb2xlIjoidXNlciJ9.XhH7U0Iyq7TDK4RbFDad2GhuOstf5kmaAR7FD8dx8v8
+}
+
+body:json {
+  {
+    "content": "Tes"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("reviewId", res.body.data.id);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("ada id review", function () {
+    expect(res.body.data.id).to.be.a("number");
+  });
+}
+
+docs {
+  Tulis review sebagai user yang login. Id review disimpan ke {{reviewId}} untuk ubah dan hapus.
+  Jalankan Login dulu. Kalau user sudah punya review di media ini, backend membalas 409 (lihat request duplikat).
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Ubah Review Tanpa Token (fail)
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "Ubah review tanpa login tidak boleh."
+  }
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}
+
+docs {
+  PUT review tanpa token -> 401.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Tulis Review Duplikat (fail)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/media/{{mediaKoleksi}}/reviews
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "Review kedua dari pengguna yang sama."
+  }
+}
+
+tests {
+  test("status 409", function () {
+    expect(res.status).to.equal(409);
+  });
+}
+
+docs {
+  Satu pengguna hanya boleh punya satu review per media -> 409 Conflict.
+}

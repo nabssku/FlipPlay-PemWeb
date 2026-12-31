@@ -1,0 +1,31 @@
+meta {
+  name: Tulis Review Tanpa Token (fail)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/media/{{mediaKoleksi}}/reviews
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "Review tanpa login tidak boleh masuk."
+  }
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}
+
+docs {
+  POST review tanpa token -> 401.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Ubah Review Terlalu Pendek (fail)
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "pendek"
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.status).to.equal(400);
+  });
+}
+
+docs {
+  Validasi panjang juga berlaku saat mengubah review -> 400.
+}

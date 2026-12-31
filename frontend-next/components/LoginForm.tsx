@@ -34,7 +34,7 @@ export function LoginForm({ next }: { next?: string }) {
       });
 
       // Simpan token + role dari respons API, lalu masuk ke halaman tujuan.
-      saveSession(res.access_token, res.user.role, res.user.name);
+      saveSession(res.access_token, res.user.role, res.user.name, res.user.id);
       router.push(next && next.startsWith('/') ? next : '/');
     } catch (err) {
       if (err instanceof ApiError) {

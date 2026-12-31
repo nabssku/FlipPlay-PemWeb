@@ -1,0 +1,38 @@
+meta {
+  name: Ubah Review
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "Review uji coba yang sudah diubah isinya."
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("isi berubah", function () {
+    expect(res.body.data.content).to.equal("Review uji coba yang sudah diubah isinya.");
+  });
+}
+
+docs {
+  Pemilik mengubah review miliknya. created_at tetap, updated_at diperbarui.
+}

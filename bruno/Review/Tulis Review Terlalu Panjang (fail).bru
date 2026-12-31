@@ -1,0 +1,39 @@
+meta {
+  name: Tulis Review Terlalu Panjang (fail)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/media/{{mediaKoleksi}}/reviews
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "{{reviewKepanjangan}}"
+  }
+}
+
+script:pre-request {
+  bru.setVar("reviewKepanjangan", "a".repeat(501));
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.status).to.equal(400);
+  });
+}
+
+docs {
+  501 karakter (lebih dari 500) -> 400.
+}

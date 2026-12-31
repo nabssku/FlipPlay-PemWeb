@@ -1,0 +1,25 @@
+meta {
+  name: List Review Media Tidak Ada (fail)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/media/999999/reviews
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
+
+docs {
+  Media tidak ada -> 404.
+}

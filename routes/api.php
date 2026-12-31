@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KoleksiController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PenggunaController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,6 +19,9 @@ Route::post('/auth/login', [AuthController::class, 'login']);
 Route::get('/media', [MediaController::class, 'index']);
 Route::get('/media/{media}', [MediaController::class, 'show']);
 
+// Review media boleh dibaca tanpa login
+Route::get('/media/{media}/reviews', [ReviewController::class, 'index']);
+
 /*
 |--------------------------------------------------------------------------
 | PROTECTED ROUTES (wajib token JWT -> auth:api)
@@ -27,6 +31,11 @@ Route::get('/media/{media}', [MediaController::class, 'show']);
 Route::middleware('auth:api')->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+    // Review: tulis, ubah, hapus wajib login (pemilik dicek di controller)
+    Route::post('/media/{media}/reviews', [ReviewController::class, 'store']);
+    Route::put('/reviews/{review}', [ReviewController::class, 'update']);
+    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
 
     // user & creator: koleksi media milik AKUN yang sedang login (dari token)
     Route::get('koleksi', [KoleksiController::class, 'index']);

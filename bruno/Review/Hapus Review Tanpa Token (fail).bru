@@ -1,0 +1,25 @@
+meta {
+  name: Hapus Review Tanpa Token (fail)
+  type: http
+  seq: 15
+}
+
+delete {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}
+
+docs {
+  DELETE review tanpa token -> 401.
+}

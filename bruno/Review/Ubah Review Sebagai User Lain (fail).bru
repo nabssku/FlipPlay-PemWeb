@@ -1,0 +1,35 @@
+meta {
+  name: Ubah Review Sebagai User Lain (fail)
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "Mau kuambil alih review orang lain."
+  }
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}
+
+docs {
+  Bukan pemilik review -> 403. Memakai {{creatorToken}} (akun lain yang login).
+}

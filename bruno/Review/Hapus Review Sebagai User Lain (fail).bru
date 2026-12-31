@@ -1,0 +1,29 @@
+meta {
+  name: Hapus Review Sebagai User Lain (fail)
+  type: http
+  seq: 14
+}
+
+delete {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}
+
+docs {
+  Bukan pemilik review -> 403. Memakai {{creatorToken}} (akun lain yang login).
+}

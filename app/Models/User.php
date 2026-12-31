@@ -54,6 +54,12 @@ class User extends Authenticatable implements JWTSubject
         return $this->belongsToMany(Media::class, 'koleksi_user')->withTimestamps();
     }
 
+    /** Review yang ditulis akun ini (tabel reviews). */
+    public function reviews(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
     public function getJWTIdentifier()
     {
         return $this->getKey();

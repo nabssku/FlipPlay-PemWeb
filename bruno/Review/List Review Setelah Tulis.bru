@@ -1,0 +1,31 @@
+meta {
+  name: List Review Setelah Tulis
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/media/{{mediaKoleksi}}/reviews
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("review baru ada beserta nama pemberi", function () {
+    const found = res.body.data.find((r) => r.id === Number(bru.getVar("reviewId")));
+    expect(found).to.be.an("object");
+    expect(found.user_name).to.be.a("string");
+    expect(found.content).to.equal("Review uji coba dari koleksi Bruno.");
+  });
+}
+
+docs {
+  Pengunjung (tanpa token) melihat review yang baru ditulis, lengkap dengan nama pemberinya.
+}

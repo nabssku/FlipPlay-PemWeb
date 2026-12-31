@@ -36,7 +36,7 @@ export function RegisterForm() {
       });
 
       // Register langsung mengembalikan token; role-nya selalu user.
-      saveSession(res.access_token, res.user.role, res.user.name);
+      saveSession(res.access_token, res.user.role, res.user.name, res.user.id);
       router.push('/user?salam=1');
     } catch (err) {
       if (err instanceof ApiError) {

@@ -1,0 +1,29 @@
+meta {
+  name: Hapus Review Ulang (fail)
+  type: http
+  seq: 17
+}
+
+delete {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
+
+docs {
+  Review sudah dihapus -> 404.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Tulis Review Hanya Spasi (fail)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/media/{{mediaKoleksi}}/reviews
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "content": "          "
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.status).to.equal(400);
+  });
+}
+
+docs {
+  Isi hanya spasi -> setelah dipangkas kosong -> 400.
+}

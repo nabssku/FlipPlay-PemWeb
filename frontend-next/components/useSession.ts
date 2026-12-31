@@ -9,7 +9,7 @@ import { AUTH_EVENT, getSession, type Session } from '@/lib/auth';
  * siap ia membaca localStorage dan ikut berubah saat login/logout.
  */
 export function useSession(): Session & { ready: boolean } {
-  const [session, setSession] = useState<Session>({ token: null, role: 'guest', name: null });
+  const [session, setSession] = useState<Session>({ token: null, role: 'guest', name: null, userId: null });
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
