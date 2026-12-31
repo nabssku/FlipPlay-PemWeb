@@ -1,0 +1,25 @@
+meta {
+  name: List Konten Tanpa Token (fail)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/creator/media
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}
+
+docs {
+  Creator Studio tanpa token -> 401 Unauthenticated.
+}

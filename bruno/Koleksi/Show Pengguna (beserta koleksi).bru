@@ -1,7 +1,7 @@
 meta {
-  name: SHOW
+  name: Show Pengguna (beserta koleksi)
   type: http
-  seq: 2
+  seq: 5
 }
 
 get {
@@ -22,8 +22,4 @@ tests {
   test("status 200", function () {
     expect(res.status).to.equal(200);
   });
-}
-
-docs {
-  Detail pengguna
 }

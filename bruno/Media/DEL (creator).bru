@@ -1,11 +1,11 @@
 meta {
   name: DEL (creator)
   type: http
-  seq: 11
+  seq: 13
 }
 
 delete {
-  url: {{baseUrl}}/media/3
+  url: {{baseUrl}}/media/{{legacyId}}
   body: none
   auth: bearer
 }
@@ -22,8 +22,4 @@ tests {
   test("status 200", function () {
     expect(res.status).to.equal(200);
   });
-}
-
-docs {
-  Creator Studio: hapus konten id 3. Hanya role creator.
 }

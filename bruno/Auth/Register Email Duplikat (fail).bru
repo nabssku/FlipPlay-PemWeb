@@ -1,7 +1,7 @@
 meta {
   name: Register Email Duplikat (fail)
   type: http
-  seq: 8
+  seq: 9
 }
 
 post {
@@ -17,7 +17,7 @@ headers {
 body:json {
   {
     "name": "Duplikat",
-    "email": "user@flipplay.test",
+    "email": "creator@flipplay.test",
     "password": "rahasia123",
     "password_confirmation": "rahasia123"
   }
@@ -30,5 +30,5 @@ tests {
 }
 
 docs {
-  Email sudah terdaftar harus 422.
+  Email yang sudah terdaftar (creator@flipplay.test dari seeder) -> 422.
 }

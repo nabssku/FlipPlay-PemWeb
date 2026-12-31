@@ -1,17 +1,17 @@
 meta {
-  name: GET
+  name: Hapus Konten (creator)
   type: http
-  seq: 4
+  seq: 11
 }
 
-get {
-  url: {{baseUrl}}/penggunas/1/koleksi
+delete {
+  url: {{baseUrl}}/creator/media/{{mediaId}}
   body: none
   auth: bearer
 }
 
 auth:bearer {
-  token: {{token}}
+  token: {{creatorToken}}
 }
 
 headers {
@@ -25,5 +25,5 @@ tests {
 }
 
 docs {
-  Koleksi milik pengguna 1
+  Hapus konten yang tadi dibuat ({{mediaId}}), jadi data seed tidak tersentuh.
 }

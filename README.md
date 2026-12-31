@@ -1,10 +1,17 @@
 # FlipPlay API + Frontend — Demo Modul 6
 
-Lanjutan **Demo Modul 5** (Laravel JWT, RBAC, Creator Studio, upload) yang kini
-dihubungkan dengan **frontend JavaScript murni**: halaman register/login,
-penyimpanan token, menu berdasarkan role, CRUD konten via UI, upload file
-(FormData), loading state, dan penanganan error — plus dokumentasi lengkap agar
-project bisa dijalankan ulang siapa pun.
+FlipPlay adalah platform katalog film & lagu hasil praktikum Pemrograman Web.
+Aplikasi ini melanjutkan **Demo Modul 5** (API Laravel dengan JWT, middleware,
+RBAC, Creator Studio, dan upload file) lalu menghubungkannya dengan **frontend
+Next.js**: halaman register/login, penyimpanan token di browser, menu sesuai
+role, halaman terpisah per role, CRUD konten lewat UI, upload sampul via
+FormData, loading state, dan penanganan error 401/403/422 — plus dokumentasi
+lengkap agar project bisa dijalankan ulang siapa pun.
+
+> Dokumen ini disusun mengikuti ketentuan dokumentasi **UAP Praktikum
+> Pemrograman Web**: memuat deskripsi proyek, langkah instalasi/konfigurasi/cara
+> menjalankan, daftar fitur beserta cara penggunaannya, dan catatan status
+> pasca-UAP (bagian *Development Challenge*).
 
 ## Teknologi
 
@@ -16,17 +23,48 @@ project bisa dijalankan ulang siapa pun.
 | Testing | Postman Collection + Bruno Collection |
 | Deployment (materi) | Railway (backend) + Vercel (frontend) — tidak termasuk penilaian |
 
-## Fitur Modul 6
+## Daftar Fitur & Cara Penggunaan
 
-| # | Fitur | Keterangan |
+Semua fitur Modul 6 dikerjakan di **frontend Next.js (`frontend-next/`)**.
+Frontend vanilla (`frontend/`) tetap ada sebagai alternatif dengan fitur setara.
+
+| # | Fitur | Cara menggunakan | Kode utama |
+|---|---|---|---|
+| 1 | **Register akun user** | Buka `/register`, isi nama, email, password, ulangi password → klik **Daftar sebagai user**. Akun otomatis ber-role `user`, langsung masuk, diarahkan ke `/user`. Role `creator` tidak bisa dipilih di sini (kolom role dari request dibuang backend). | `components/RegisterForm.tsx`, `app/register/page.tsx` |
+| 2 | **Login & logout** | Buka `/login`, isi email + password → **Masuk**. Token, role, dan nama dari respons API disimpan di `localStorage`. Keluar lewat tombol **Keluar** di header → endpoint `POST /api/auth/logout` dipanggil, token dihapus dari browser. | `components/LoginForm.tsx`, `lib/auth.ts`, `components/SiteHeader.tsx` |
+| 3 | **Token ditempel otomatis** | Tidak ada langkah manual. Semua panggilan API lewat `apiFetch` (`lib/api.ts`) yang menambahkan header `Authorization: Bearer <token>` dari `localStorage`. Bukti di DevTools → Network → Headers. | `lib/api.ts` |
+| 4 | **Menu & halaman per role** | Menu header menyesuaikan role: guest (Katalog · Masuk · Daftar), user (Katalog · Halaman Saya), creator (Katalog · Halaman Saya · Creator Studio). Halaman: `/` (guest), `/login`, `/register`, `/katalog/[id]` (publik), `/user` (user & creator), `/creator`, `/creator/tambah`, `/creator/[id]/ubah` (creator). | `components/SiteHeader.tsx`, `components/useSession.ts` |
+| 5 | **Route guard** | Buka URL `/user` atau `/creator*` tanpa token → dialihkan ke `/login?guest=1` dengan pesan "Perlu masuk". Role `user` membuka `/creator` → dialihkan ke `/login?ditolak=1` dengan pesan "Akses ditolak". Halaman dibungkus `<Guard role="...">`. | `components/Guard.tsx` |
+| 6 | **Katalog dari API + filter** | Buka `/`. Katalog diambil dari `GET /api/media`. Isi kolom **Cari judul** dan/atau pilih **Jenis** (Film/Lagu) lalu klik **Saring**; **Reset** untuk menampilkan semua. Klik kartu → `/katalog/[id]` menampilkan detail + sampul. | `components/HomeView.tsx`, `components/KatalogDetail.tsx`, `components/MediaCard.tsx` |
+| 7 | **Halaman Saya** | Login lalu buka `/user`: kartu anggota (nama, email, role), daftar hak akses, ringkasan arsip, pintasan katalog. Datanya dari `GET /api/auth/me` dan `GET /api/media`. | `components/UserView.tsx` |
+| 8 | **Creator Studio — daftar konten** | Login sebagai creator, klik **Creator Studio** di menu (atau buka `/creator`): tabel seluruh konten dengan sampul, tombol **Ubah** dan **Hapus** per baris. Data dari `GET /api/creator/media`. | `components/CreatorView.tsx` |
+| 9 | **Tambah konten** | `/creator` → **+ Tambah konten baru** → isi Judul, Jenis, Tahun rilis, Sutradara/artis, Genre (opsional), pilih sampul (opsional) → **Simpan konten**. Dikirim sebagai `POST /api/creator/media` multipart/FormData. Sukses → kotak hijau "Tersimpan", entri masuk daftar dan katalog. | `components/MediaForm.tsx`, `app/creator/tambah/page.tsx` |
+| 10 | **Ubah konten** | `/creator` → **Ubah** pada baris konten → ubah isian (sampul boleh dibiarkan kosong) → **Simpan perubahan**. Dikirim `POST /api/creator/media/{id}` + `_method=PATCH`. Sukses → "Diperbarui". | `components/EditMediaView.tsx`, `components/MediaForm.tsx` |
+| 11 | **Hapus konten** | `/creator` → **Hapus** → setujui dialog konfirmasi. `DELETE /api/creator/media/{id}`; konten dan file sampulnya ikut terhapus, daftar & katalog berubah. | `components/DeleteMedia.tsx` |
+| 12 | **Upload sampul (FormData)** | Di form tambah/ubah pilih file jpg/jpeg/png/webp maks 10 MB. Dikirim sebagai `FormData`; API membalas `thumbnail_url` yang langsung dipakai `<img>` di katalog, detail, dan daftar studio. Perlu `php artisan storage:link`. | `components/MediaForm.tsx`, `app/Http/Requests/StoreMediaRequest.php` |
+| 13 | **Loading state & tombol terkunci** | Otomatis: saat request berjalan tombol submit `disabled` dan teksnya berubah ("Menyimpan...", "Memeriksa..." dan sejenisnya); daftar katalog menampilkan skeleton, daftar studio menampilkan skeleton. | `HomeView.tsx`, `CreatorView.tsx`, semua form |
+| 14 | **Error validasi per field** | Kirim form kosong atau data tidak valid → backend membalas 422; pesan tampil tepat di bawah kolom masing-masing + kotak "Gagal simpan — Periksa kembali isian yang ditandai." | `ApiError.fieldErrors`, semua form |
+| 15 | **Pesan 401/403 yang jelas** | 401 (token habis/rusak/sudah logout) ditangani terpusat di `apiFetch`: sesi dihapus, dialihkan ke `/login?expired=1` dengan pesan "Sesi berakhir". 403 (bukan creator) tampil sebagai pesan "Backend menolak akses: role akun ini bukan creator." Halaman tidak crash. | `lib/api.ts`, `components/CreatorView.tsx`, `components/LoginView.tsx` |
+| 16 | **Halaman error & loading Next.js** | Error tak terduga saat render ditangkap `app/error.tsx` (tombol "Coba lagi"); `app/loading.tsx` menampilkan kerangka saat halaman dimuat. | `app/error.tsx`, `app/loading.tsx` |
+| 17 | **Base URL terpusat** | Ubah satu tempat: env `NEXT_PUBLIC_API_URL` di `frontend-next/.env.local` (dibaca `lib/api.ts`). Frontend vanilla: `window.FLIPPLAY_API_URL` di `frontend/js/config.js`. | `lib/api.ts`, `frontend/js/config.js` |
+| 18 | **Dokumentasi & koleksi uji** | README ini, `API.md` (tabel Method · Endpoint · Auth · Role · Deskripsi), `.env.example` (backend & frontend), `PANDUAN-DEMO.md`, `PANDUAN-BELAJAR-MODUL6.pdf`, Postman Collection, Bruno Collection. | `API.md`, `postman/`, `bruno/` |
+| 19 | **CORS untuk frontend** | Origin `http://127.0.0.1:3000` dan `http://localhost:3000` sudah diizinkan di `config/cors.php`; origin lain ditolak browser. | `config/cors.php` |
+
+## Cara Penggunaan per Role (ringkas)
+
+| Role | Yang bisa dilakukan | Halaman |
 |---|---|---|
-| 1 | Autentikasi frontend | `register.html` & `login.html`; token + role disimpan di `localStorage` setelah login; token dilampirkan otomatis ke setiap request lewat `apiFetch`; logout memanggil endpoint + menghapus token. |
-| 2 | Role & akses halaman | Menu **Creator Studio** hanya tampil untuk role `creator`. Buka `creator.html` tanpa login / sebagai `user` → dialihkan (route guard). Respon 401/403 tampil sebagai pesan jelas, halaman tidak crash. |
-| 3 | Integrasi data | Katalog FlipPlay tampil dari API di `index.html`; creator tambah/edit/hapus konten via form. |
-| 4 | File upload | Upload thumbnail pakai `FormData` (multipart); file tampil melalui `thumbnail_url` dari API. |
-| 5 | Loading & error | Setiap request menampilkan loading state + tombol submit dinonaktifkan (`setLoading`); error validasi 422 tampil **per field** (`showFieldErrors`). |
-| 6 | Token kedaluwarsa | Respons 401 ditangani terpusat di `apiFetch` → token dihapus, user diarahkan ke `login.html` dengan pesan "Sesi berakhir". |
-| 7 | Konfigurasi & dokumentasi | Base URL terpusat di `frontend/js/config.js`; README + `API.md` + `.env.example` + Postman Collection tersedia. |
+| **Guest** (belum login) | Melihat katalog + filter judul/jenis, membuka detail konten, mendaftar akun baru, masuk. | `/`, `/katalog/[id]`, `/login`, `/register` |
+| **User** (hasil register) | Semua yang bisa guest + membuka Halaman Saya (identitas, hak akses, ringkasan arsip). **Tidak** bisa masuk Creator Studio: menu tidak tampil, URL langsung dialihkan. | `/user` |
+| **Creator** (akun seeder) | Semua yang bisa user + Creator Studio: tambah, ubah, hapus konten, upload sampul. | `/creator`, `/creator/tambah`, `/creator/[id]/ubah` |
+
+Contoh langkah pertama kali mencoba:
+
+1. Jalankan backend + frontend (bagian *Cara menjalankan*).
+2. Buka `http://127.0.0.1:3000` → katalog tampil.
+3. Register akun baru → masuk sebagai user → coba buka `http://127.0.0.1:3000/creator` → diarahkan ke login dengan pesan "Akses ditolak".
+4. Keluar, login `creator@flipplay.test / creator123` → menu Creator Studio muncul → tambah konten + upload sampul.
+5. Lihat katalog di `/` → konten baru tampil; buka detail untuk melihat sampul.
 
 ## Struktur folder
 
@@ -199,14 +237,60 @@ Alur demo untuk frontend vanilla (`frontend/`) tetap sama seperti sebelumnya:
 10. Login kembali, lalu **Logout** → token dihapus + endpoint logout dipanggil.
 11. Setelah logout, coba aksi protected → request ditolak (401).
 
-## Pengujian API
+## Status Implementasi Pasca-UAP
 
-**Postman:** import `postman/FlipPlay-Modul6.postman_collection.json` dan
-`postman/FlipPlay-Modul6.postman_environment.json`. Jalankan request
-`Register`/`Login` dulu — token tersimpan otomatis ke variabel environment.
+Catatan untuk dokumentasi pasca-UAP: bagian ini memuat status fitur yang sudah
+berjalan, fitur yang belum selesai, dan kendala yang masih ada.
 
-**Bruno:** Open Collection → folder `bruno/`, environment `local`. Urutan
-penting: `Auth/Register` + `Login` (token user), `Login Creator` (token creator).
+**Development Challenge:** belum diisi di sini — challenge ditentukan pada saat
+UAP berlangsung. Bagian ini wajib diperbarui setelah fitur challenge selesai
+dikerjakan (deskripsi fitur baru + daftar bagian yang belum selesai bila ada).
+
+### Fitur yang sudah berjalan (terverifikasi)
+
+| Fitur | Status | Keterangan |
+|---|---|---|
+| Register & login frontend, token + role tersimpan, logout | ✓ | Dicoba di browser pada build produksi |
+| Token otomatis di request (apiFetch) | ✓ | Terverifikasi lewat DevTools Network + curl |
+| Menu sesuai role, halaman per role | ✓ | Guest / user / creator, 9 halaman ter-generate saat build |
+| Route guard (`Guard`) | ✓ | Guest → `/login?guest=1`; user ke `/creator` → `/login?ditolak=1` |
+| Katalog dari API + filter judul/jenis | ✓ | Terverifikasi di browser |
+| Tambah / ubah / hapus konten di Creator Studio | ✓ | Termasuk upload sampul FormData |
+| Upload sampul → `thumbnail_url` tampil | ✓ | HTTP 200 image/png dicek via curl |
+| Error 422 per field, tombol submit nonaktif saat request | ✓ | Terverifikasi di browser |
+| 401 → `/login?expired=1` "Sesi berakhir" | ✓ | Token rusak di localStorage diuji di browser |
+| 403 → pesan jelas, halaman tidak crash | ✓ | User di Creator Studio via API + guard |
+| CORS origin lokal (`:3000`, `:5500`) | ✓ | Preflight OPTIONS 204 |
+| `npm run build` tanpa error | ✓ | 9 halaman |
+
+### Fitur / bagian yang belum selesai atau masih ada kendala
+
+- **Belum diuji di aplikasi Postman/Bruno langsung** — koleksi valid, semua
+  endpoint diuji lewat curl; menjalankan collection di aplikasi Postman/Bruno
+  masih perlu dilakukan manual sebelum demonstrasi.
+- **Langkah demo hapus token lewat DevTools secara manual** belum dikerjakan
+  tangan; jalur 401 sudah dibuktikan dengan token rusak di localStorage dan curl.
+- **Frontend vanilla (`frontend/`)** hanya diuji lewat curl, belum klik manual di browser.
+- **Upload gambar > 2 MB** gagal bila server dijalankan dengan `php artisan serve`
+  biasa (batas PHP 2 MB). Solusi: jalankan `./serve.sh 8000` (sudah diuji sampai 10 MB).
+- **Batas upload** aplikasi 10 MB (`max:10240`), batas PHP di `serve.sh` 12 MB.
+- **Deployment Railway/Vercel** belum dikerjakan (materi pendukung, tidak dinilai).
+- **Fitur Development Challenge UAP** belum ada; akan ditambahkan saat UAP.
+
+## Pengujian API (Postman)
+
+Collection: `postman/FlipPlay-Modul6.postman_collection.json`
+Environment: `postman/FlipPlay-Modul6.postman_environment.json`
+(sampul contoh: `postman/sample-thumbnail.png`)
+
+Cara pakai:
+
+1. Import collection + environment ke Postman, pilih environment **FlipPlay Modul 6 - Local**.
+2. Jalankan folder **Auth**: `Register` / `Login` (token user tersimpan otomatis ke `{{token}}`), `Login Creator` (token creator → `{{creatorToken}}`).
+3. Jalankan sisanya per folder: **Katalog (public)**, **Creator Studio** (creator), **Creator Studio (creator-only)** (`/api/creator/media`), **Pengguna (protected)**, **Koleksi (protected)**.
+4. Skenario gagal ada di request berlabel `(fail)`: tanpa token → 401, role user ke Creator Studio → 403, password salah → 401, validasi gagal → 422, token setelah logout → 401.
+
+Dokumentasi endpoint lengkap (method, endpoint, Auth, Role, deskripsi): lihat **[API.md](API.md)**.
 
 ## Deployment (ringkas — materi pendukung, tidak dinilai)
 

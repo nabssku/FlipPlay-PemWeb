@@ -1,0 +1,46 @@
+meta {
+  name: Create Pengguna (dinamis)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/penggunas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Zahra",
+    "email": "{{penggunaEmail}}"
+  }
+}
+
+script:pre-request {
+  bru.setVar("penggunaEmail", "zahra" + Date.now() + "@example.com");
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("penggunaId", res.body.data.id);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}
+
+docs {
+  Email dibuat unik lewat pre-request script supaya bisa dijalankan berulang.
+}

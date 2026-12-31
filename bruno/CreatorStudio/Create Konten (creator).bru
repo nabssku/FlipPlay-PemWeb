@@ -1,7 +1,7 @@
 meta {
   name: Create Konten (creator)
   type: http
-  seq: 3
+  seq: 4
 }
 
 post {
@@ -10,17 +10,17 @@ post {
   auth: bearer
 }
 
-headers {
-  Accept: application/json
-}
-
 auth:bearer {
   token: {{creatorToken}}
 }
 
+headers {
+  Accept: application/json
+}
+
 body:json {
   {
-    "title": "Konten Studio",
+    "title": "{{studioTitle}}",
     "type": "movie",
     "release_year": 2024,
     "creator": "Studio Flip",
@@ -28,12 +28,26 @@ body:json {
   }
 }
 
+script:pre-request {
+  bru.setVar("studioTitle", "Konten Studio " + Date.now());
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("mediaId", res.body.data.id);
+  }
+}
+
 tests {
   test("status 201", function () {
     expect(res.status).to.equal(201);
   });
+  test("id tersimpan di mediaId", function () {
+    expect(res.body.data.id).to.be.a("number");
+  });
 }
 
 docs {
-  Buat konten dari Creator Studio.
+  Buat konten dari Creator Studio. Judul unik dibuat lewat pre-request script,
+  id hasilnya disimpan ke {{mediaId}} untuk request berikutnya.
 }

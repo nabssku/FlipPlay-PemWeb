@@ -1,7 +1,7 @@
 meta {
   name: Register Kirim Role Creator (fail jadi user)
   type: http
-  seq: 9
+  seq: 10
 }
 
 post {
@@ -17,11 +17,15 @@ headers {
 body:json {
   {
     "name": "Nakal",
-    "email": "nakal@flipplay.test",
+    "email": "{{nakalEmail}}",
     "password": "rahasia123",
     "password_confirmation": "rahasia123",
     "role": "creator"
   }
+}
+
+script:pre-request {
+  bru.setVar("nakalEmail", "nakal" + Date.now() + "@flipplay.test");
 }
 
 tests {
@@ -34,5 +38,5 @@ tests {
 }
 
 docs {
-  Kirim role=creator saat register tetap menghasilkan role 'user'.
+  Mengirim role=creator saat register tetap menghasilkan role 'user'.
 }

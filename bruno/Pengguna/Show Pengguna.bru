@@ -1,0 +1,29 @@
+meta {
+  name: Show Pengguna
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/penggunas/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  Pengguna id 1 (Nabil) dari seeder, beserta koleksi medianya.
+}

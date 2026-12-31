@@ -20,7 +20,7 @@ headers {
 
 body:json {
   {
-    "title": "Inception",
+    "title": "{{legacyTitle}}",
     "type": "movie",
     "release_year": 2010,
     "creator": "Nolan"
@@ -34,5 +34,5 @@ tests {
 }
 
 docs {
-  Validasi judul duplikat -> 422.
+  Judul yang sama dengan ADD (creator) sebelumnya -> 422 (title unik).
 }

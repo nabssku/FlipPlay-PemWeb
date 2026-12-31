@@ -1,11 +1,11 @@
 meta {
-  name: ADD Media Invalid (fail)
+  name: Create Pengguna Email Duplikat (fail)
   type: http
-  seq: 3
+  seq: 6
 }
 
 post {
-  url: {{baseUrl}}/penggunas/1/koleksi
+  url: {{baseUrl}}/penggunas
   body: json
   auth: bearer
 }
@@ -20,7 +20,8 @@ headers {
 
 body:json {
   {
-    "media_id": 999
+    "name": "Duplikat",
+    "email": "nabil@example.com"
   }
 }
 
@@ -31,5 +32,5 @@ tests {
 }
 
 docs {
-  media_id tidak valid
+  Email milik pengguna seeder (nabil@example.com) sudah ada -> 422.
 }

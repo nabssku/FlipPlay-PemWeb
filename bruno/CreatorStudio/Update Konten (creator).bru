@@ -1,11 +1,11 @@
 meta {
   name: Update Konten (creator)
   type: http
-  seq: 5
+  seq: 8
 }
 
 patch {
-  url: {{baseUrl}}/creator/media/1
+  url: {{baseUrl}}/creator/media/{{mediaId}}
   body: json
   auth: bearer
 }
@@ -28,4 +28,11 @@ tests {
   test("status 200", function () {
     expect(res.status).to.equal(200);
   });
+  test("genre berubah", function () {
+    expect(res.body.data.genre).to.equal("Thriller");
+  });
+}
+
+docs {
+  PATCH sebagian field. Hanya role creator.
 }

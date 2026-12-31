@@ -20,11 +20,21 @@ headers {
 
 body:json {
   {
-    "title": "Inception",
+    "title": "{{legacyTitle}}",
     "type": "movie",
     "release_year": 2010,
     "creator": "Christopher Nolan",
     "genre": "Sci-Fi"
+  }
+}
+
+script:pre-request {
+  bru.setVar("legacyTitle", "Inception " + Date.now());
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("legacyId", res.body.data.id);
   }
 }
 
@@ -35,5 +45,6 @@ tests {
 }
 
 docs {
-  Creator Studio: buat konten baru (id 3). Hanya role creator.
+  Jalur lama /api/media (Modul 4) kini tulisannya creator-only.
+  Id disimpan ke {{legacyId}}.
 }

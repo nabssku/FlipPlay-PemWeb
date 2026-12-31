@@ -1,0 +1,54 @@
+meta {
+  name: Upload Thumbnail (creator)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/creator/media
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:multipart-form {
+  title: {{uploadTitle}}
+  type: movie
+  release_year: 2024
+  creator: Studio Flip
+  genre: Drama
+  thumbnail: @file(sample-thumbnail.png) @contentType(image/png)
+}
+
+script:pre-request {
+  bru.setVar("uploadTitle", "Konten Upload " + Date.now());
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("uploadId", res.body.data.id);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("ada thumbnail_url", function () {
+    expect(res.body.data.thumbnail_url).to.be.a("string");
+  });
+}
+
+docs {
+  Upload sampul lewat multipart/form-data. File diambil RELATIF dari akar koleksi:
+  sample-thumbnail.png (sudah tersedia di folder bruno/). Untuk gambar sendiri,
+  ganti lewat UI Bruno (jpg/jpeg/png/webp, maks 10 MB) atau timpa file itu.
+  Id hasilnya disimpan ke {{uploadId}} untuk dihapus setelah tes.
+}

@@ -1,29 +1,25 @@
 meta {
-  name: Logout
+  name: Show Pengguna Baru
   type: http
-  seq: 10
+  seq: 5
 }
 
-post {
-  url: {{baseUrl}}/auth/logout
+get {
+  url: {{baseUrl}}/penggunas/{{penggunaId}}
   body: none
   auth: bearer
-}
-
-headers {
-  Accept: application/json
 }
 
 auth:bearer {
   token: {{token}}
 }
 
+headers {
+  Accept: application/json
+}
+
 tests {
   test("status 200", function () {
     expect(res.status).to.equal(200);
   });
-}
-
-docs {
-  Logout: token yang dipakai jadi tidak valid lagi.
 }

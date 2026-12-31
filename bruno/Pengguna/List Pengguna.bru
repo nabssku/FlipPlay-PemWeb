@@ -1,0 +1,25 @@
+meta {
+  name: List Pengguna
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/penggunas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

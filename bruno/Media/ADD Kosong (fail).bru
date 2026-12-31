@@ -31,8 +31,7 @@ tests {
   test("status 422", function () {
     expect(res.status).to.equal(422);
   });
-}
-
-docs {
-  Validasi judul kosong -> 422.
+  test("ada pesan per field title", function () {
+    expect(res.body.errors.title).to.be.an("array");
+  });
 }

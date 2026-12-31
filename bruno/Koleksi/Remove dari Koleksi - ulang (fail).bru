@@ -1,7 +1,7 @@
 meta {
-  name: DEL
+  name: Remove dari Koleksi - ulang (fail)
   type: http
-  seq: 7
+  seq: 8
 }
 
 delete {
@@ -19,11 +19,11 @@ headers {
 }
 
 tests {
-  test("status 200", function () {
-    expect(res.status).to.equal(200);
+  test("status 404", function () {
+    expect(res.status).to.equal(404);
   });
 }
 
 docs {
-  Detach media
+  Media sudah tidak ada di koleksi -> 404.
 }

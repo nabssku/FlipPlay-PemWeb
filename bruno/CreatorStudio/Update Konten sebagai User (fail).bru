@@ -1,0 +1,31 @@
+meta {
+  name: Update Konten sebagai User (fail)
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/creator/media/{{mediaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "genre": "Nakal"
+  }
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

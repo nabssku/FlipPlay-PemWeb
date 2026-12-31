@@ -5,7 +5,7 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/media/1
+  url: {{baseUrl}}/media/{{legacyId}}
   body: none
   auth: bearer
 }
@@ -22,8 +22,4 @@ tests {
   test("status 403", function () {
     expect(res.status).to.equal(403);
   });
-}
-
-docs {
-  RBAC: role user ditolak (403) saat menghapus konten.
 }

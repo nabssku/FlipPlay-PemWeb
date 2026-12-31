@@ -1,7 +1,7 @@
 meta {
   name: Me Setelah Logout (fail)
   type: http
-  seq: 11
+  seq: 2
 }
 
 get {
@@ -25,5 +25,5 @@ tests {
 }
 
 docs {
-  Jalankan setelah Logout: token lama harus 401 (sudah di-blacklist).
+  Token yang sudah logout harus ditolak 401 walau belum kedaluwarsa.
 }

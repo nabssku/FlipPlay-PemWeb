@@ -1,11 +1,11 @@
 meta {
-  name: ADD
+  name: Add ke Koleksi
   type: http
-  seq: 3
+  seq: 1
 }
 
 post {
-  url: {{baseUrl}}/penggunas
+  url: {{baseUrl}}/penggunas/1/koleksi
   body: json
   auth: bearer
 }
@@ -20,8 +20,7 @@ headers {
 
 body:json {
   {
-    "name": "Zahra",
-    "email": "zahra@example.com"
+    "media_id": 1
   }
 }
 
@@ -32,5 +31,5 @@ tests {
 }
 
 docs {
-  Buat pengguna baru
+  Tambahkan media id 1 (Spider-Man, seeder) ke koleksi pengguna id 1.
 }

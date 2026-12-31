@@ -10,21 +10,31 @@ post {
   auth: bearer
 }
 
-headers {
-  Accept: application/json
-}
-
 auth:bearer {
   token: {{creatorToken}}
 }
 
+headers {
+  Accept: application/json
+}
+
 body:multipart-form {
-  title: Konten Dengan Thumbnail
+  title: {{legacyUploadTitle}}
   type: movie
   release_year: 2024
   creator: Studio Flip
   genre: Drama
   thumbnail: @file(sample-thumbnail.png) @contentType(image/png)
+}
+
+script:pre-request {
+  bru.setVar("legacyUploadTitle", "Konten Media Upload " + Date.now());
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("legacyUploadId", res.body.data.id);
+  }
 }
 
 tests {
@@ -34,10 +44,4 @@ tests {
   test("ada thumbnail_url", function () {
     expect(res.body.data.thumbnail_url).to.be.a("string");
   });
-}
-
-docs {
-  Upload file thumbnail (multipart). File diambil RELATIF dari root collection:
-  `sample-thumbnail.png` sudah tersedia di folder bruno/. Untuk gambar sendiri,
-  ganti lewat UI Bruno (jpg/jpeg/png/webp, maks 10 MB) atau timpa file tersebut.
 }

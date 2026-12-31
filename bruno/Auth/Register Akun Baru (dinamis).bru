@@ -1,0 +1,42 @@
+meta {
+  name: Register Akun Baru (dinamis)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Akun Baru",
+    "email": "{{freshEmail}}",
+    "password": "rahasia123",
+    "password_confirmation": "rahasia123"
+  }
+}
+
+script:pre-request {
+  bru.setVar("freshEmail", "baru" + Date.now() + "@flipplay.test");
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("role selalu user", function () {
+    expect(res.body.user.role).to.equal("user");
+  });
+}
+
+docs {
+  Register selalu 201 karena email dibuat unik lewat pre-request script
+  (bru.setVar("freshEmail", ...)). Role tetap 'user'.
+}

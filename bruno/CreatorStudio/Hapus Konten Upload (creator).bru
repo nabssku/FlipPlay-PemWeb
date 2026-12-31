@@ -1,0 +1,29 @@
+meta {
+  name: Hapus Konten Upload (creator)
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/creator/media/{{uploadId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  Bersihkan konten hasil upload thumbnail (+ filenya ikut terhapus).
+}

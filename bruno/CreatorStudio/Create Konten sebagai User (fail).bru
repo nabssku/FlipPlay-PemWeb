@@ -1,0 +1,34 @@
+meta {
+  name: Create Konten sebagai User (fail)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/creator/media
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "title": "Konten Nakal",
+    "type": "movie",
+    "release_year": 2024,
+    "creator": "User"
+  }
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

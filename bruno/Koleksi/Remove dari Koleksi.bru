@@ -1,13 +1,17 @@
 meta {
-  name: DEL
+  name: Remove dari Koleksi
   type: http
-  seq: 8
+  seq: 7
 }
 
 delete {
-  url: {{baseUrl}}/media/3
+  url: {{baseUrl}}/penggunas/1/koleksi/1
   body: none
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 headers {
@@ -18,8 +22,4 @@ tests {
   test("status 200", function () {
     expect(res.status).to.equal(200);
   });
-}
-
-docs {
-  Hapus media id 3
 }

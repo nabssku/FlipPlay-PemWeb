@@ -1,17 +1,17 @@
 meta {
-  name: DEL Ulang (fail)
+  name: Show Konten Terhapus (fail)
   type: http
-  seq: 8
+  seq: 13
 }
 
-delete {
-  url: {{baseUrl}}/penggunas/1/koleksi/1
+get {
+  url: {{baseUrl}}/creator/media/{{mediaId}}
   body: none
   auth: bearer
 }
 
 auth:bearer {
-  token: {{token}}
+  token: {{creatorToken}}
 }
 
 headers {
@@ -25,5 +25,5 @@ tests {
 }
 
 docs {
-  Sudah tidak ada di koleksi
+  Konten yang sudah dihapus -> 404.
 }

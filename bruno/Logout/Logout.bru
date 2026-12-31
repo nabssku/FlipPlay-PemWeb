@@ -1,11 +1,11 @@
 meta {
-  name: SHOW Pengguna
+  name: Logout
   type: http
-  seq: 5
+  seq: 1
 }
 
-get {
-  url: {{baseUrl}}/penggunas/1
+post {
+  url: {{baseUrl}}/auth/logout
   body: none
   auth: bearer
 }
@@ -25,5 +25,6 @@ tests {
 }
 
 docs {
-  Pengguna beserta media (whenLoaded)
+  Logout user demo: token {{token}} masuk blacklist. Dijalankan PALING AKHIR
+  supaya token user tetap valid untuk tes protected di folder sebelumnya.
 }

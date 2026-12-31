@@ -10,12 +10,12 @@ get {
   auth: bearer
 }
 
-headers {
-  Accept: application/json
-}
-
 auth:bearer {
   token: {{token}}
+}
+
+headers {
+  Accept: application/json
 }
 
 tests {
@@ -25,5 +25,5 @@ tests {
 }
 
 docs {
-  Role user ditolak 403 di Creator Studio.
+  Sudah login tapi role user (pakai {{token}}) -> 403 Forbidden.
 }

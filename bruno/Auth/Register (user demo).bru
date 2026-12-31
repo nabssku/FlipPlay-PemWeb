@@ -1,5 +1,5 @@
 meta {
-  name: Register
+  name: Register (user demo)
   type: http
   seq: 1
 }
@@ -30,15 +30,18 @@ script:post-response {
 }
 
 tests {
-  test("status 201", function () {
-    expect(res.status).to.equal(201);
+  test("status 201 (baru) atau 422 (email sudah terdaftar)", function () {
+    expect([201, 422]).to.include(res.status);
   });
   test("role default user", function () {
-    expect(res.body.user.role).to.equal("user");
+    if (res.status === 201) {
+      expect(res.body.user.role).to.equal("user");
+    }
   });
 }
 
 docs {
-  Register akun baru. Role selalu 'user' (tidak bisa di-set dari request).
-  Token otomatis disimpan ke environment ({{token}}).
+  Register akun user demo (user@flipplay.test).
+  Di database baru hasilnya 201; kalau dijalankan ulang email sudah ada -> 422.
+  Role selalu 'user' (tidak bisa di-set dari request).
 }

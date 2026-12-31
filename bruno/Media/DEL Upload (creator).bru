@@ -1,11 +1,11 @@
 meta {
-  name: Delete Konten (creator)
+  name: DEL Upload (creator)
   type: http
-  seq: 6
+  seq: 14
 }
 
 delete {
-  url: {{baseUrl}}/creator/media/1
+  url: {{baseUrl}}/media/{{legacyUploadId}}
   body: none
   auth: bearer
 }
@@ -22,4 +22,8 @@ tests {
   test("status 200", function () {
     expect(res.status).to.equal(200);
   });
+}
+
+docs {
+  Bersihkan konten hasil upload thumbnail di /api/media.
 }

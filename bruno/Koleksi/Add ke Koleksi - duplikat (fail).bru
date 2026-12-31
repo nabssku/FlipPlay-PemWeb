@@ -1,7 +1,7 @@
 meta {
-  name: ADD
+  name: Add ke Koleksi - duplikat (fail)
   type: http
-  seq: 1
+  seq: 2
 }
 
 post {
@@ -25,11 +25,11 @@ body:json {
 }
 
 tests {
-  test("status 201", function () {
-    expect(res.status).to.equal(201);
+  test("status 409", function () {
+    expect(res.status).to.equal(409);
   });
 }
 
 docs {
-  Attach media ke koleksi
+  Media yang sama ditambahkan dua kali -> 409 Conflict.
 }

@@ -1,0 +1,21 @@
+meta {
+  name: List Pengguna Tanpa Token (fail)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/penggunas
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}
