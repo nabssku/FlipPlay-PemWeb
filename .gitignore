@@ -28,3 +28,4 @@ Thumbs.db
 /frontend-next/.next
 /frontend-next/.env.local
 /frontend-next/next-env.d.ts
+frontend-next/tsconfig.tsbuildinfo
