@@ -1,0 +1,35 @@
+meta {
+  name: Add ke Koleksi Saya - media invalid (fail)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/koleksi
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "media_id": 999
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}
+
+docs {
+  media_id tidak ada di tabel media -> 422.
+}

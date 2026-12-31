@@ -1,0 +1,38 @@
+meta {
+  name: Add ke Koleksi Saya
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/koleksi
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "media_id": {{mediaKoleksi}}
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("media masuk koleksi", function () {
+    expect(res.body.data.id).to.equal(Number(bru.getVar("mediaKoleksi")));
+  });
+}
+
+docs {
+  Tambahkan satu media ke koleksi akun user yang login. mediaKoleksi diisi dari request List Media (media ada di DB).
+}

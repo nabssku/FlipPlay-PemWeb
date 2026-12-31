@@ -17,8 +17,9 @@ RBAC `user`/`creator`, Creator Studio (`/api/creator/media`), upload thumbnail
 | 2 | `CreatorStudio/` | `/api/creator/media`: list, create, show, update, upload thumbnail, hapus — plus yang 403/401 |
 | 3 | `Media/` | Katalog publik `/api/media`, `?search=`, dan jalur tulis `/api/media` (creator-only) |
 | 4 | `Pengguna/` | `/api/penggunas` (protected, user & creator) |
-| 5 | `Koleksi/` | Tambah/list/hapus media dari koleksi pengguna 1 (termasuk 409 & 422) |
-| 6 | `Logout (akhir)` | Logout `{{token}}` lalu `Me` dengan token itu → 401 |
+| 5 | `Koleksi/` | Data lama: tambah/list/hapus media dari koleksi pengguna 1 (`/api/penggunas/1/koleksi`, termasuk 409 & 422) |
+| 6 | `Koleksi Akun (login)` | **Koleksi milik akun yang login**: `/api/koleksi` — list, tambah, duplikat 409, media invalid 422, tanpa token 401, hapus 200, hapus ulang 404 |
+| 7 | `Logout (akhir)` | Logout `{{token}}` lalu `Me` dengan token itu → 401 |
 
 Folder **Logout (akhir)** sengaja paling akhir: token user harus tetap valid
 untuk tes protected di folder sebelumnya.
@@ -41,7 +42,11 @@ untuk tes protected di folder sebelumnya.
   bisa dijalankan berulang tanpa bentrok "judul sudah dipakai".
 - **Id tidak di-hardcode.** Id konten hasil create disimpan ke `{{mediaId}}` /
   `{{uploadId}}` / `{{legacyId}}`, lalu dipakai untuk show, update, dan hapus.
-  Data seeder (id 1, 2, 3, 4) tidak disentuh, kecuali dibaca untuk tes.
+  Request `Media/GET` menyimpan id media pertama yang ADA di DB ke
+  `{{mediaKoleksi}}`; folder `Koleksi` dan `Koleksi Akun` memakai id itu, jadi
+  tetap jalan walau isi DB tidak lengkap. Data seeder tidak disentuh, kecuali dibaca untuk tes.
+- **Koleksi akun** memakai token `{{token}}` (akun user yang login). Tidak ada
+  parameter pengguna di URL — backend membaca identitas dari token.
 - **Upload sampul** memakai `@file(sample-thumbnail.png)` — file ada di root
   collection ini. Ganti gambar lewat UI Bruno kalau mau file sendiri
   (jpg/jpeg/png/webp, maks 10 MB).
@@ -55,4 +60,4 @@ untuk tes protected di folder sebelumnya.
 ## Hasil uji (Bruno CLI 4.4.0)
 
 Dijalankan lewat CLI (`npx @usebruno/cli run --env local`) pada database
-`uap_demo`: **54 request, 54 lolos, 69/69 test**.
+`uap_demo`: **61 request, 61 lolos, 78/78 test**.

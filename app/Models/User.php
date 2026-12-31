@@ -48,6 +48,12 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
+    /** Media yang disimpan di koleksi akun ini (tabel koleksi_user). */
+    public function koleksi(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Media::class, 'koleksi_user')->withTimestamps();
+    }
+
     public function getJWTIdentifier()
     {
         return $this->getKey();

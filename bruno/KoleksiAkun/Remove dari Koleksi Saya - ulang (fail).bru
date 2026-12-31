@@ -1,0 +1,29 @@
+meta {
+  name: Remove dari Koleksi Saya - ulang (fail)
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/koleksi/{{mediaKoleksi}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
+
+docs {
+  Media sudah tidak ada di koleksi -> 404.
+}

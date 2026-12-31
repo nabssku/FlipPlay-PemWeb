@@ -20,13 +20,5 @@ export type AuthUser = {
   role: 'user' | 'creator';
 };
 
-/** Data pengguna (tabel penggunas) yang memiliki koleksi media. */
-export type Pengguna = {
-  id: number;
-  name: string;
-  email: string;
-  created_at: string;
-};
-
 /** Laravel Resource collection mengembalikan { data: [...] } */
 export type Collection<T> = { data: T[] };

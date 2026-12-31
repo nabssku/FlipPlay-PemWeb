@@ -35,8 +35,58 @@ Token yang sudah logout masuk blacklist → 401 walau belum kedaluwarsa.
 | GET | `/api/penggunas/{id}/koleksi` | Ya (Bearer) | user, creator | Koleksi media milik pengguna |
 | POST | `/api/penggunas/{id}/koleksi` | Ya (Bearer) | user, creator | Menambah media ke koleksi |
 | DELETE | `/api/penggunas/{id}/koleksi/{mediaId}` | Ya (Bearer) | user, creator | Menghapus media dari koleksi |
+| GET | `/api/koleksi` | Ya (Bearer) | user, creator | **Koleksi milik akun yang login** (dibaca dari token). Tidak ada parameter pengguna di URL |
+| POST | `/api/koleksi` | Ya (Bearer) | user, creator | Menambah media ke koleksi sendiri, body `{ "media_id": 1 }` (409 kalau sudah ada, 422 kalau media tidak ada) |
+| DELETE | `/api/koleksi/{mediaId}` | Ya (Bearer) | user, creator | Menghapus media dari koleksi sendiri (404 kalau tidak ada di koleksi) |
 
 ## Detail Request/Response
+
+### Koleksi milik akun sendiri: `/api/koleksi`
+
+Berbeda dengan `/api/penggunas/{id}/koleksi` (data lama, pengguna harus menyebut
+`id` di URL), tiga endpoint ini **tidak punya parameter pengguna sama sekali**.
+Identitas diambil dari token JWT (`auth:api`), jadi akun A hanya bisa membaca
+dan mengubah koleksinya sendiri — tidak ada URL yang bisa dipakai untuk
+melihat koleksi akun lain. Tersimpan di tabel `koleksi_user` (user_id + media_id, unik).
+
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "Spider-Man: Across the Spider-Verse",
+      "type": "movie",
+      "release_year": 2023,
+      "thumbnail_url": "http://127.0.0.1:8000/storage/thumbnails/abc.jpg"
+    }
+  ]
+}
+```
+
+| Status | Arti |
+|---|---|
+| 200 / 201 | Berhasil (GET / POST) |
+| 401 | Belum login, token salah, atau sudah logout |
+| 409 | Media sudah ada di koleksi akun ini |
+| 422 | `media_id` kosong / tidak ada di tabel media |
+| 404 | Media tidak ada di koleksi saat DELETE |
+
+Contoh:
+
+```bash
+# lihat koleksi sendiri
+curl -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" \
+  http://127.0.0.1:8000/api/koleksi
+
+# tambah media id 1 ke koleksi sendiri
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" \
+  -H "Content-Type: application/json" -d '{"media_id":1}' \
+  http://127.0.0.1:8000/api/koleksi
+
+# hapus media id 1 dari koleksi sendiri
+curl -X DELETE -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" \
+  http://127.0.0.1:8000/api/koleksi/1
+```
 
 ### POST `/api/auth/register`
 

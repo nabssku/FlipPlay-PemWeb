@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KoleksiController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PenggunaController;
 use Illuminate\Support\Facades\Route;
@@ -27,7 +28,12 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
 
-    // user & creator: kelola pengguna dan koleksi media
+    // user & creator: koleksi media milik AKUN yang sedang login (dari token)
+    Route::get('koleksi', [KoleksiController::class, 'index']);
+    Route::post('koleksi', [KoleksiController::class, 'store']);
+    Route::delete('koleksi/{media}', [KoleksiController::class, 'destroy']);
+
+    // user & creator: kelola pengguna dan koleksi media (data lama Modul 4/5)
     Route::get('penggunas', [PenggunaController::class, 'index']);
     Route::post('penggunas', [PenggunaController::class, 'store']);
     Route::get('penggunas/{pengguna}', [PenggunaController::class, 'show']);

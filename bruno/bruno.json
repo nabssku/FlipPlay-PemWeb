@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "name": "FlipPlay Modul 6",
+  "name": "FlipPlay UAP",
   "type": "collection",
   "ignore": [
     "node_modules",

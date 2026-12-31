@@ -1,0 +1,32 @@
+meta {
+  name: List Koleksi Saya
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/koleksi
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berupa array", function () {
+    expect(res.body.data).to.be.an("array");
+  });
+}
+
+docs {
+  Koleksi milik AKUN yang sedang login (token user). Tidak ada parameter pengguna di URL.
+}

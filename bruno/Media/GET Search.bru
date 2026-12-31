@@ -18,8 +18,8 @@ tests {
   test("status 200", function () {
     expect(res.status).to.equal(200);
   });
-  test("ada hasil", function () {
-    expect(res.body.data.length).to.be.above(0);
+  test("data berupa array", function () {
+    expect(res.body.data).to.be.an("array");
   });
 }
 

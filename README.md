@@ -49,7 +49,7 @@ Frontend vanilla (`frontend/`) tetap ada sebagai alternatif dengan fitur setara.
 | 17 | **Base URL terpusat** | Ubah satu tempat: env `NEXT_PUBLIC_API_URL` di `frontend-next/.env.local` (dibaca `lib/api.ts`). Frontend vanilla: `window.FLIPPLAY_API_URL` di `frontend/js/config.js`. | `lib/api.ts`, `frontend/js/config.js` |
 | 18 | **Dokumentasi & koleksi uji** | README ini, `API.md` (tabel Method · Endpoint · Auth · Role · Deskripsi), `.env.example` (backend & frontend), `PANDUAN-DEMO.md`, `PANDUAN-BELAJAR-MODUL6.pdf`, Postman Collection, Bruno Collection. | `API.md`, `postman/`, `bruno/` |
 | 19 | **CORS untuk frontend** | Origin `http://127.0.0.1:3000` dan `http://localhost:3000` sudah diizinkan di `config/cors.php`; origin lain ditolak browser. | `config/cors.php` |
-| 20 | **Koleksi media** | Login lalu buka `/koleksi` (menu **Koleksi**). Pilih pengguna di dropdown "Koleksi milik pengguna" (data dari `GET /api/penggunas`), lalu tiap baris katalog punya tombol **Tambah ke koleksi** (`POST /api/penggunas/{id}/koleksi` body `{"media_id": ...}`) atau **Hapus dari koleksi** (`DELETE /api/penggunas/{id}/koleksi/{mediaId}`). Media yang sudah ada di koleksi ditandai "ada di koleksi" di bawah judul. Sukses → kotak hijau berisi pesan dari API; 409 (sudah ada) dan 404 (sudah dihapus) tampil sebagai pesan gagal lalu daftar disegarkan. Pengguna terakhir yang dipilih diingat di `localStorage` (`flipplay_pengguna`). | `components/KoleksiView.tsx`, `app/koleksi/page.tsx` |
+| 20 | **Koleksi media** | Login lalu buka `/koleksi` (menu **Koleksi**). Halaman langsung menampilkan **koleksi milik akun yang sedang login** — tidak ada pilihan pengguna lain. Datanya dari `GET /api/koleksi` (backend membaca akun dari token) + katalog `GET /api/media`. Tiap baris katalog punya tombol **Tambah ke koleksi** (`POST /api/koleksi` body `{"media_id": ...}`) atau **Hapus dari koleksi** (`DELETE /api/koleksi/{mediaId}`). Media yang sudah ada di koleksi ditandai "ada di koleksi saya" di bawah judul. Sukses → kotak hijau berisi pesan dari API; 409 (sudah ada) dan 404 (sudah dihapus) tampil sebagai pesan gagal lalu daftar disegarkan. Akun A dan akun B punya koleksi terpisah; tidak ada URL untuk melihat koleksi akun lain (endpoint `/api/koleksi` tanpa parameter pengguna). | `components/KoleksiView.tsx`, `app/koleksi/page.tsx`, `app/Http/Controllers/KoleksiController.php` |
 
 ## Cara Penggunaan per Role (ringkas)
 
@@ -152,7 +152,7 @@ Halaman per role:
 | Role | Halaman | Isi |
 |---|---|---|
 | Guest | `/`, `/login`, `/register`, `/katalog/[id]` | Katalog publik + filter judul/jenis, detail konten, masuk/daftar akun `user`. |
-| User | `/user`, `/koleksi` | Halaman saya: identitas akun, hak akses, pintasan katalog. Koleksi: pilih pengguna, tambah/hapus media ke koleksi lewat `/api/penggunas/{id}/koleksi`. Tidak ada menu Creator Studio. |
+| User | `/user`, `/koleksi` | Halaman saya: identitas akun, hak akses, pintasan katalog. Koleksi: tambah/hapus media ke koleksi **akun sendiri** lewat `/api/koleksi` (identitas dari token, tanpa parameter pengguna). Tidak ada menu Creator Studio. |
 | Creator | `/user`, `/koleksi`, `/creator`, `/creator/tambah`, `/creator/[id]/ubah` | Semua halaman user (termasuk koleksi — endpoint koleksi terbuka untuk user & creator) + Studio: daftar konten (tabel ledger), tambah/edit via FormData (update pakai `POST` + `_method=PATCH`), hapus dengan konfirmasi. |
 
 ### Logika frontend Next.js (4 aturan saja)
@@ -262,7 +262,7 @@ dikerjakan (deskripsi fitur baru + daftar bagian yang belum selesai bila ada).
 | Error 422 per field, tombol submit nonaktif saat request | ✓ | Terverifikasi di browser |
 | 401 → `/login?expired=1` "Sesi berakhir" | ✓ | Token rusak di localStorage diuji di browser |
 | 403 → pesan jelas, halaman tidak crash | ✓ | User di Creator Studio via API + guard |
-| Koleksi media (`/koleksi`) | ✓ | Tambah/hapus media ke koleksi pengguna #1 & #2 lewat halaman; 409/404 ditangani; data uji dikembalikan (koleksi kosong) |
+| Koleksi media (`/koleksi`) | ✓ | Koleksi milik akun login (tabel `koleksi_user`, endpoint `/api/koleksi` tanpa parameter pengguna): user dan creator punya koleksi terpisah, tidak ada dropdown akun lain; 409/404 ditangani; data uji dikembalikan (kosong) |
 | CORS origin lokal (`:3000`, `:5500`) | ✓ | Preflight OPTIONS 204 |
 | `npm run build` tanpa error | ✓ | 10 halaman |
 
@@ -290,7 +290,7 @@ Cara pakai:
 
 1. Import collection + environment ke Postman, pilih environment **FlipPlay Modul 6 - Local**.
 2. Jalankan folder **Auth**: `Register` / `Login` (token user tersimpan otomatis ke `{{token}}`), `Login Creator` (token creator → `{{creatorToken}}`).
-3. Jalankan sisanya per folder: **Katalog (public)**, **Creator Studio** (creator), **Creator Studio (creator-only)** (`/api/creator/media`), **Pengguna (protected)**, **Koleksi (protected)**.
+3. Jalankan sisanya per folder: **Katalog (public)**, **Creator Studio** (creator), **Creator Studio (creator-only)** (`/api/creator/media`), **Pengguna (protected)**, **Koleksi (protected)**, **Koleksi Akun (login)** (`/api/koleksi` — koleksi milik akun sendiri).
 4. Skenario gagal ada di request berlabel `(fail)`: tanpa token → 401, role user ke Creator Studio → 403, password salah → 401, validasi gagal → 422, token setelah logout → 401.
 
 Dokumentasi endpoint lengkap (method, endpoint, Auth, Role, deskripsi): lihat **[API.md](API.md)**.

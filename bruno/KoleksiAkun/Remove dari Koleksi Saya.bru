@@ -1,0 +1,29 @@
+meta {
+  name: Remove dari Koleksi Saya
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/koleksi/{{mediaKoleksi}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
+
+docs {
+  Hapus media dari koleksi akun yang login.
+}

@@ -20,7 +20,7 @@ headers {
 
 body:json {
   {
-    "media_id": 1
+    "media_id": {{mediaKoleksi}}
   }
 }
 
@@ -31,5 +31,5 @@ tests {
 }
 
 docs {
-  Media yang sama ditambahkan dua kali -> 409 Conflict.
+  Media yang sama ditambahkan dua kali ke koleksi pengguna 1 -> 409 Conflict.
 }
